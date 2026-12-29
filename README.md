@@ -4,7 +4,7 @@
 
 An offline, typed release-gate prototype for agentic applications. Compare a baseline execution trace against a candidate trace, replay the event timeline, and identify policy violations, missing evidence, failed tool calls, and cost/latency regressions. No LLM API key, live tool invocation, or paid service is required.
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-3776ab?logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-API-009485?logo=fastapi&logoColor=white) ![Pydantic](https://img.shields.io/badge/Pydantic-v2-e92063) ![SQLite](https://img.shields.io/badge/SQLite-persistence-003b57)
+[![CI](https://github.com/Nameisharisai/agent-flight-recorder/actions/workflows/ci.yml/badge.svg)](https://github.com/Nameisharisai/agent-flight-recorder/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/Python-3.11%2B-3776ab?logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-API-009485?logo=fastapi&logoColor=white) ![Pydantic](https://img.shields.io/badge/Pydantic-v2-e92063) ![SQLite](https://img.shields.io/badge/SQLite-persistence-003b57)
 
 ## The problem
 
@@ -85,4 +85,4 @@ docker run --rm -p 127.0.0.1:8000:8000 -v flight-data:/data agent-flight-recorde
 
 This is a local developer tool, not a production security boundary: imported trace approval records and evidence IDs are not authenticated. Do not put secrets, private prompts, tool payloads, or customer data into sample traces. The server has no authentication or multi-tenant isolation; keep it on localhost. Future work includes signed trace provenance, OpenTelemetry GenAI span adapters, framework exporters, and deployment with authentication.
 
-Implementation and documentation prepared with AI assistance. The local development environment disconnected during construction; the included CI workflow is the verification path and results must be checked before claiming a passing build.
+Implementation and documentation prepared with AI assistance. The [initial GitHub Actions run](https://github.com/Nameisharisai/agent-flight-recorder/actions/runs/52529237402) passed the test suite and intentional demo-block check on Python 3.11, 3.12, and 3.13. Local browser and Docker smoke tests were not performed.
