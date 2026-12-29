@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent Flight Recorder</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><div class="mark">FR<span>.</span></div><div><h1>Flight Recorder</h1><p>Agent release inspection</p></div><span class="offline">● &nbsp; Offline replay</span></header>
+<main>
+<section class="intro"><div><div class="eyebrow">RELEASE GATE / REPLAY</div><h2>Know what changed<br>before you ship.</h2><p>Compare a baseline agent trace with a candidate. Inspect policy failures, citations and execution cost without rerunning tools.</p></div><div id="gate" class="gate" aria-live="polite"><span>STATUS</span><strong>Loading</strong><small>Awaiting comparison</small></div></section>
+<section class="controls"><button id="demo">Load synthetic demo</button><label class="upload">Import comparison JSON<input type="file" id="upload" accept=".json,application/json"></label><button class="primary" id="run">Evaluate release gate</button><p id="error" role="alert"></p></section>
+<section id="metrics" class="metrics" aria-label="Comparison metrics"></section>
+<div class="workspace"><section class="panel"><div class="panel-head"><h3>Execution timeline</h3><span id="scenario"></span></div><div class="lanes"><div><h4>BASELINE</h4><div id="baseline"></div></div><div><h4>CANDIDATE</h4><div id="candidate"></div></div></div></section><section class="panel"><div class="panel-head"><h3>Release findings</h3></div><div id="findings"></div></section></div>
+<section class="panel editor"><div class="panel-head"><h3>Trace contract</h3><span>JSON editor</span></div><textarea id="data" aria-label="Comparison JSON" spellcheck="false"></textarea><p>Only imported metadata is inspected. This tool does not execute external tools, verify real-world approvals or validate citation truth.</p></section>
+</main><footer>Agent Flight Recorder · Developer preview · <a href="/docs">API reference</a></footer><script src="/static/app.js"></script></body></html>

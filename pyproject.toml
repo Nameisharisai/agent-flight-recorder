@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-flight-recorder"
+version = "0.1.0"
+description = "Offline AI agent trace comparison and release gates"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.115,<1", "pydantic>=2.10,<3", "uvicorn>=0.34,<1"]
+
+[project.optional-dependencies]
+dev = ["httpx>=0.27,<1"]
+
+[project.scripts]
+flight-recorder = "flightrecorder.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["flightrecorder*"]
+
+[tool.setuptools.package-data]
+flightrecorder = ["static/*"]
